@@ -3,13 +3,15 @@ info:
   title: Calculator API
   description: >
     Contract-first calculator. Each arithmetic operation is its own resource
-    and is implemented by a dedicated service. Addition is the first operation.
+    and is implemented by a dedicated service.
   version: 1.0.0
 servers:
   - url: http://localhost:8080
 tags:
   - name: addition
     description: Addition operation
+  - name: subtraction
+    description: Subtraction operation
 paths:
   /operations/addition:
     post:
@@ -33,6 +35,30 @@ paths:
                 $ref: '#/components/schemas/AdditionResponse'
         '400':
           description: The request is missing an operand or is not valid JSON
+
+  /operations/subtraction:
+    post:
+      tags:
+        - subtraction
+      operationId: subtract
+      summary: Subtract two numbers
+      description: Returns the difference between the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubtractionRequest'
+      responses:
+        '200':
+          description: The difference between the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubtractionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+
 components:
   schemas:
     AdditionRequest:
@@ -60,3 +86,29 @@ components:
           type: number
           description: Sum of the operands
           example: 5
+
+    SubtractionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 5
+        right:
+          type: number
+          description: Right operand
+          example: 3
+    SubtractionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Difference between the operands
+          example: 2
